@@ -13,16 +13,21 @@ The documentation generation is handled by a GitHub Action workflow in `.github/
 
 ### AI Service
 
-The workflow is configured to use Gemini by default. You can change the AI service by editing the workflow file.
+The workflow is set up to be AI-generic. You can configure the AI service you want to use by editing the workflow file.
 
-The following line in the workflow file specifies the AI service:
+In the `.github/workflows/auto-docs.yml` file, you will find a placeholder comment where you should add the action for your chosen AI service:
 
 ```yaml
-- name: 'Run Gemini for documentation'
-  uses: 'google-github-actions/run-gemini-cli@v0.1'
+# Add your AI service action here
+# For example:
+# - name: 'Run AI for documentation'
+#   uses: 'your-ai-service/action@v1'
+#   with:
+#     api_key: ${{ secrets.AI_SERVICE_API_KEY }}
+#     prompt: ${{ env.PROMPT }}
 ```
 
-To use a different service, you will need to replace this step with the appropriate action for that service. You will also need to add the corresponding API key as a secret to your repository.
+You will need to replace the placeholder with the appropriate action for your service and add the corresponding API key as a secret to your repository.
 
 ### Prompt
 

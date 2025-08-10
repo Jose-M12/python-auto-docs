@@ -12,8 +12,10 @@ jobs:
       pull-requests: write
     steps:
       - uses: 'actions/checkout@v4'
-      - name: 'Run Gemini for documentation'
-        uses: 'google-github-actions/run-gemini-cli@v0.1'
-        with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          prompt: ${{ env.PROMPT }}
+      # Add your AI service action here
+      # For example:
+      # - name: 'Run AI for documentation'
+      #   uses: 'your-ai-service/action@v1'
+      #   with:
+      #     api_key: ${{ secrets.AI_SERVICE_API_KEY }}
+      #     prompt: ${{ env.PROMPT }}
