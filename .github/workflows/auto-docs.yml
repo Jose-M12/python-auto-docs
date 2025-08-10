@@ -1,0 +1,19 @@
+name: 'AI Auto-Doc'
+on:
+  push:
+    branches: [ "main" ]
+env:
+  PROMPT: "You are an expert technical writer. Analyze the code changes in the last commit. Update the README.md with any new features and regenerate the docs/api.md file to reflect the current state of all public functions and their docstrings. Commit the changes back to the main branch with the message 'docs: auto-generate documentation'."
+jobs:
+  run_ai_cli:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: 'actions/checkout@v4'
+      - name: 'Run Gemini for documentation'
+        uses: 'google-github-actions/run-gemini-cli@v0.1'
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: ${{ env.PROMPT }}
